@@ -2,6 +2,8 @@
 
 This note proves the $p=2$ case of Mlikota's flow-aggregation identification conjecture for every block size $q$. It includes the nonreal-root case with $q=3$ proposed in GitHub issue #7942. The source already proves the general-order cases $q=1$, $q=2$, and odd $q$ when all dynamic roots are real. [Mlikota, Conjecture 2 and Proposition 7](https://arxiv.org/pdf/2608.13224v2) · [GitHub issue #7942](https://github.com/google-deepmind/formal-conjectures/issues/7942)
 
+The covariance invariant also identifies arbitrary-order models with all real roots and several families with one nonreal pair. [Higher-order results](higher-order.md)
+
 ## Statement
 
 Let $(X_t)$ be a stationary Gaussian AR(2) with innovation variance $v>0$ and normalized autoregressive polynomial
