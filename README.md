@@ -16,6 +16,10 @@
 
 [阅读证明和复核方法](erdos-straus-prime-square-shifts/README.md)
 
+后续构造的 Tier 3 素数给出了偏移上界 $159$ 和 $1000$ 的反例。证书只需核验素性和小模数同余。
+
+[阅读反例和素性证书](erdos-straus-prime-square-shifts/bounded-shift.md)
+
 ## Mertens 的随机稳定匹配猜想
 
 证明一维环上每个固定半径 $r\ge2$ 都有同底数的指数概率上下界。对高维周期网格，证明指数衰减率存在，并给出表面积量级的对数误差。
