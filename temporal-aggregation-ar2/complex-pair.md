@@ -119,4 +119,12 @@ For the last equality, use $B^2-A^2=4$ and $|t(\lambda)|^2=B^2-4x^2/A^2$, with t
 
 If the sign of $b$ is flipped, the real contribution to the original moments for $j=0,2$ changes by twice $F_b T(b)$ and twice $F_b T(b)t(b)^2$, respectively. These are nonzero and have the same sign. The unchanged root $a$ contributes no difference. The complex-pair differences $2\Delta_0,2\Delta_2$ cannot cancel the changes, contradicting the interpolation identities. If the sign of $b$ stays fixed, all real-root contributions to the first three original moments stay fixed. The circle lemma at $\lambda$ then identifies that root directly. Both cases exclude the antipodal square, completing the order-four result when there is one nonreal pair.
 
+## Several nonreal pairs
+
+For completeness, the interpolation identities also yield sufficient conditions when there are $k$ nonreal conjugate pairs. Under the same assumptions, identification holds if $q$ is odd and $p\ge4k$, or if $q$ is even and $p\ge8k$.
+
+For odd $q$, the real roots and their weights are determined. Compare two observationally equivalent models and subtract the real-root terms in the original identity. In each model the remaining $p$ moments are those of a finite weighted set on the $2k$ nonreal nodes $t(\lambda_i)$, with respective weights $F_iT(\lambda_i)$. The difference is supported on at most $4k$ distinct nodes. The first $p$ moments of the difference vanish. If $p\ge4k$, a Lagrange interpolation polynomial that is $1$ at one support node and $0$ at all others shows that its weight is zero. Thus the two weighted sets are equal. Each original weight is nonzero, and $t$ is injective on nonzero points inside the unit disk, so the nonreal root sets must agree.
+
+For even $q$, use the squared-root moments instead. Real squares and their weights are determined, and each model has at most $2k$ nonreal squared-root nodes. There are $\lfloor p/2\rfloor$ moments. If $p\ge8k$, the same interpolation argument identifies the weighted set of the nonreal squared-root nodes. For each recovered squared root $z$, its observed powered root is $z^{q/2}$. Distinctness of the observed powers identifies the label $F_i$ with each $z$. Together with the real squares, this reconstructs the two-period block-sum law and gives identification by Proposition 7(ii).
+
 This proof note was developed with OpenAI Codex.
