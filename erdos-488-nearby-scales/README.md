@@ -64,4 +64,27 @@ Using $n/m\ge1/C$ gives $\rho_A(n,m)\gg_C\sqrt p/\log p$. Meanwhile $n\le2pT$, s
 
 In particular, even when the two cutoffs have a relative separation as small as a prescribed fixed $\varepsilon>0$, the factor by which the density grows can be arbitrarily large.
 
+## A shrinking relative separation
+
+There are absolute constants $c,C_*>0$ such that, for all sufficiently large $N$ and all $C_*/(\log N)^2\le\varepsilon\le1$,
+
+$$
+R_{1+\varepsilon}(N)\ \ge\
+c\,\varepsilon^2\frac{\log N}{\log\log N}.
+$$
+
+The smooth-band estimates above hold for every sufficiently large integer smoothness cutoff $H$, since the counting argument only uses the primes at most that cutoff. In particular they produce a power of two $T$ with $\log T\ll\sqrt H$ and a positive count $d$ of $H$-smooth integers in $(T,2T]$ such that the number of $H$-smooth integers in $(T,2HT]$ is at most $O(\sqrt H\,d)$. Fix an absolute $K_0$ so that $\log(2HT)\le K_0\sqrt H$ for each such choice.
+
+Take $L=\lfloor(\log N/(2K_0))^2\rfloor$ and suppose $\varepsilon L\ge16$, as follows from increasing $C_*$ if necessary. Partition the integers in $(L,2L]$ into consecutive blocks of length $h=\lfloor\varepsilon L/8\rfloor$, with the last block possibly shorter. There are at most $17/\varepsilon$ blocks. The prime number theorem gives $\gg L/\log L$ primes in their union. Thus some block, with integer left endpoint $H$ and lying in $(H,(1+\varepsilon/8)H]$, contains $\gg\varepsilon H/\log H$ primes. This averaging uses prime counts on the whole dyadic interval.
+
+Use the smooth-band construction with that $H$ and split $(T,2T]$ into bands of ratio at most $1+\varepsilon/4$. Their number is $O(1/\varepsilon)$, so the largest $H$-smooth subband $A$ has size $\gg\varepsilon d$. With $b=\min A$, let $n=Hb$ and $m=\lfloor(1+\varepsilon)n\rfloor$. We have $n\le N$ by the choice of $L$. Also $m>n$ because $n\ge H\ge L$. Every multiple counted at $n$ is $H$-smooth and lies in $(T,2HT]$. The primes from the selected block produce $\gg\varepsilon H|A|/\log H$ distinct multiples counted at $m$, since
+
+$$
+(1+\varepsilon/4)(1+\varepsilon/8)<1+\varepsilon.
+$$
+
+It follows that $M_A(n)\ll\sqrt H\,d$ and $M_A(m)\gg\varepsilon^2 d H/\log H$. Since $m\le2n$ and $H\asymp(\log N)^2$, these estimates prove the claimed uniform bound.
+
+For example, taking $\varepsilon=(\log N)^{-\theta}$ for any fixed $0<\theta<1/2$ makes this lower bound diverge. Thus unbounded density growth occurs even with a relative separation tending to zero at a prescribed power of $1/\log N$ in this range.
+
 This proof note was developed with OpenAI Codex.
