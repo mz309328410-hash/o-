@@ -1,5 +1,7 @@
 # Higher-order identification from block sums
 
+The moment argument in the follow-up closes the remaining AR(3) case and extends the result for one nonreal pair to further block sizes. [Follow-up proof](complex-pair.md)
+
 The block-size invariant gives additional cases of Mlikota's Conjecture 2. Under the source's assumptions on a stationary Gaussian AR($p$), the following models are identified from nonoverlapping block sums.
 
 - All dynamic roots are real, for arbitrary order $p$ and block size $q$. The even-$q$ case follows by reconstructing the law of the two-period block sums and applying the source's Proposition 7(ii).
