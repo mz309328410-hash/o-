@@ -43,7 +43,7 @@ void enumerate_diagrams(int free, int pos, Diagram& diagram, std::set<Diagram>& 
     free ^= 1 << a;
     for (int rest = free; rest; rest &= rest - 1) {
         int b = first_bit(rest);
-        diagram[pos] = {a, b};
+        diagram.at(pos) = {a, b};
         enumerate_diagrams(free ^ (1 << b), pos + 1, diagram, out);
     }
 }
@@ -239,6 +239,127 @@ struct Search {
     }
 };
 
+struct RangeSearch {
+    Diagram diagram;
+    int lo, hi;
+    std::set<std::pair<int, int>> forms;
+    std::array<std::array<long long, 11>, 64> ways{};
+    std::unordered_set<std::uint64_t> visited;
+    Gaps gaps{};
+    Diagram answer{};
+    std::uint64_t nodes = 0;
+    int order = 0;
+
+    RangeSearch(Diagram shape, int min_n, int max_n)
+        : diagram(shape), lo(min_n), hi(max_n), forms(length_forms(diagram)) {
+        hi = std::min(hi, int(forms.size())+2);
+        gaps.fill(-1);
+        ways[0][0] = 1;
+        for (int k = 1; k <= 10; ++k) {
+            ways[0][k] = 1;
+            for (int r = 1; r <= hi; ++r) {
+                ways[r][k] = ways[r-1][k] + ways[r][k-1];
+            }
+        }
+    }
+
+    int fixed_sum(int mask) const {
+        int sum = 0;
+        for (; mask; mask &= mask - 1) sum += gaps[first_bit(mask)];
+        return sum;
+    }
+
+    bool distribute(int pending, int amount, int unknown, int sum) {
+        if (!pending) return visit(unknown, sum);
+        int index = first_bit(pending);
+        int rest = pending ^ (1 << index);
+        for (int value = rest ? 0 : amount; value <= amount; ++value) {
+            gaps[index] = value;
+            if (distribute(rest, amount-value, unknown ^ (1 << index), sum+value)) return true;
+        }
+        gaps[index] = -1;
+        return false;
+    }
+
+    bool visit(int unknown, int sum) {
+        ++nodes;
+        if (sum > hi) return false;
+        if (!unknown) {
+            if (sum < lo || !original_graph(diagram, gaps, sum, answer) || !covers_all(answer, sum)) {
+                return false;
+            }
+            order = sum;
+            return true;
+        }
+        std::uint64_t key = 0;
+        for (int value : gaps) key = (key << 6) | (value < 0 ? 63 : value);
+        if (!visited.insert(key).second) return false;
+
+        for (Chord chord : diagram) {
+            int arc = chord_arc(chord);
+            for (int side : {arc, arc ^ all_arcs}) {
+                if (!(side & unknown) && fixed_sum(side) < 2) return false;
+            }
+        }
+
+        // For every possible order, each length 3..lo and each
+        // deficiency 0..lo-3 from the full order must be represented.
+        using Form = std::pair<int, int>;
+        std::array<std::vector<Form>, 2> options;
+        std::array<std::uint64_t, 2> fixed_lengths{};
+        const int min_left = std::max(0, lo-sum);
+        const int max_left = hi-sum;
+        for (auto [mask, cost] : forms) {
+            for (int kind : {0, 1}) {
+                int side = kind == 0 ? mask : all_arcs^mask;
+                int known = fixed_sum(side & ~unknown) + (kind == 0 ? cost : -cost);
+                int variable = side & unknown;
+                if (variable) {
+                    options[kind].push_back({variable, known});
+                } else if (known >= 0 && known <= lo) {
+                    fixed_lengths[kind] |= std::uint64_t(1) << known;
+                }
+            }
+        }
+        std::vector<std::pair<int, int>> best;
+        long long best_count = 0;
+        for (int n = min_left; n <= max_left; ++n) best_count += ways[n][count_bits(unknown)];
+        for (int offset = 0; offset <= lo-3; ++offset) {
+            for (int kind : {0, 1}) {
+                int target = offset + (kind == 0 ? 3 : 0);
+                if (fixed_lengths[kind] & (std::uint64_t(1)<<target)) continue;
+                std::vector<std::pair<int, int>> choices;
+                long long count = 0;
+                for (auto [mask, known] : options[kind]) {
+                    int value = target-known;
+                    if (value < 0 || value > max_left) continue;
+                    if (mask == unknown && value < min_left) continue;
+                    std::pair<int, int> choice{mask, value};
+                    if (std::find(choices.begin(), choices.end(), choice) != choices.end()) continue;
+                    choices.push_back(choice);
+                    count += ways[value][count_bits(mask)];
+                    if (count >= best_count) break;
+                }
+                if (!count) return false;
+                if (count < best_count) {
+                    best = std::move(choices);
+                    best_count = count;
+                }
+            }
+        }
+        if (best.empty()) {
+            for (int n = min_left; n <= max_left; ++n) {
+                if (distribute(unknown, n, unknown, sum)) return true;
+            }
+            return false;
+        }
+        for (auto [mask, value] : best) {
+            if (distribute(mask, value, unknown, sum)) return true;
+        }
+        return false;
+    }
+};
+
 int main(int argc, char** argv) {
     std::set<Diagram> diagrams;
     Diagram diagram{};
@@ -271,6 +392,39 @@ int main(int argc, char** argv) {
         return 0;
     }
 
+    if (argc >= 2 && std::string_view(argv[1]) == "--range") {
+        const int lo = argc > 2 ? std::atoi(argv[2]) : 47;
+        const int hi = argc > 3 ? std::atoi(argv[3]) : 58;
+        const int start = argc > 4 ? std::atoi(argv[4]) : 0;
+        const int end = argc > 5 ? std::atoi(argv[5]) : int(diagrams.size());
+        if (lo < 5 || hi > 58 || lo > hi || start < 0 || start >= end ||
+            end > int(diagrams.size())) {
+            std::cerr << "Usage: verify_five_chords --range [lo hi [first_diagram last_diagram]]\n";
+            return 2;
+        }
+        int i = 0;
+        for (const auto& shape : diagrams) {
+            const int index = i++;
+            if (index < start || index >= end) continue;
+            RangeSearch search(shape, lo, hi);
+            if (search.hi < lo) continue;
+            const bool found = search.visit(all_arcs, 0);
+            std::cout << "Range " << lo << ".." << hi << " diagram " << index
+                      << ": " << search.nodes << " nodes";
+            if (found) {
+                std::cout << " witness at n=" << search.order;
+                for (auto [a,b] : search.answer) std::cout << " (" << a << "," << b << ")";
+            } else {
+                std::cout << " none";
+            }
+            std::cout << std::endl;
+            if (found) return 0;
+        }
+        std::cout << "No witness in orders " << lo << ".." << hi << " at diagrams "
+                  << start << ".." << end << std::endl;
+        return 0;
+    }
+
     int n = argc > 1 ? std::atoi(argv[1]) : 41;
     int start = argc > 2 ? std::atoi(argv[2]) : 0;
     int end = argc > 3 ? std::atoi(argv[3]) : int(diagrams.size());
@@ -291,4 +445,5 @@ int main(int argc, char** argv) {
         if (yes) return 0;
     }
     std::cout << n << " no witness in diagram range " << start << ".." << end << std::endl;
+    return 0;
 }

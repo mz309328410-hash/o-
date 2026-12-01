@@ -1,6 +1,6 @@
-# Minimum pancyclic graphs with six chords
+# The maximum order with five chords
 
-A pancyclic graph on $n$ vertices has a simple cycle of each length from $3$ to $n$. Write $n+h(n)$ for its minimum edge count. This note establishes $h(n)=6$ for $41\le n\le46$ and $59\le n\le62$, by explicit constructions and exhaustive computation on five-chord Hamiltonian graphs. The constructions also give $h(n)\le6$ throughout $41\le n\le62$. Griffin's table extends through $n=37$. A subsequent working report obtains $h(n)=5$ through $n=40$ from its five-chord family and leaves $5\le h(41)\le6$. The finite question is part of the study of Erdős problem 1016. [Erdős problem 1016](https://www.erdosproblems.com/1016) · [Griffin, *Minimal Pancyclicity*](https://arxiv.org/abs/1312.0274) · [Working report through order 40](https://erdosproblemaday.com/report/1016)
+A pancyclic graph on $n$ vertices has a simple cycle of each length from $3$ to $n$. Write $n+h(n)$ for its minimum edge count. The largest order of a pancyclic graph with five chords relative to a Hamiltonian cycle is $40$. In addition, $h(n)=6$ throughout $41\le n\le62$. These finite results use explicit constructions and an exhaustive computation. Griffin's table extends through $n=37$. A subsequent working report obtains $h(n)=5$ through $n=40$ from its five-chord family and leaves $5\le h(41)\le6$. The finite question is part of the study of Erdős problem 1016. [Erdős problem 1016](https://www.erdosproblems.com/1016) · [Griffin, *Minimal Pancyclicity*](https://arxiv.org/abs/1312.0274) · [Working report through order 40](https://erdosproblemaday.com/report/1016)
 
 ## Upper bound
 
@@ -35,14 +35,20 @@ Keep the connected nonempty edge sets that are 2-regular. A retained cycle gives
 
 The search visits partial assignments of the ten gaps. Each length formula has a known contribution, and its unassigned contribution is a sum of a subset of the remaining gaps. A candidate assignment can continue only if each required length is attainable by some formula. For a required length that is still unaccounted for, the program can branch over all formulas that realize the length and distribute the required sum among the gaps of that formula. Using the complementary gaps with the complementary sum is equivalent because the total outstanding sum is known. The implementation chooses a length with a smaller such branch count when available, and otherwise enumerates all compositions of the remaining sum. Equivalent partial assignments are visited once. These rules only discard subtrees in which some required length cannot occur, or enumerate equivalent descriptions of every continuation.
 
-At each order from $41$ to $46$, none of the $79$ diagrams admits a five-chord witness. A diagram with fewer than $n-2$ distinct length formulas can be skipped immediately. Among the $79$ diagrams the largest number of distinct length formulas is $56$. This also shows that a pancyclic graph with five chords has at most $58$ vertices, so the six chords are minimal for orders $59$ through $62$.
+At each order from $41$ to $46$, none of the $79$ diagrams admits a five-chord witness. A diagram with fewer than $n-2$ distinct length formulas can be skipped immediately. Among the $79$ diagrams the largest number of distinct length formulas is $56$, so a pancyclic graph with five chords has at most $58$ vertices.
 
-Compile the standard C++17 verifier from the repository root. The quick check recomputes the diagram count and audits the explicit witnesses. The full search prints the outcome for each tested diagram and ends by reporting that the diagram range 0 through 78 has no witness. It took several minutes on the Cloud machine used for this run. The optional pair of diagram indices gives a half-open range of the order used by the verifier.
+For the remaining interval $47\le n\le58$, the range search treats the total gap length as a variable. Every graph in this interval needs all lengths $3$ through $47$ and all deficiencies $d$ from $0$ through $44$, where a deficiency of $d$ means a cycle of length $n-d$. A length formula $c+\sum_{i\in I}g_i$ yields deficiency $\sum_{i\notin I}g_i-c$ because the gap sum is $n$. Thus both kinds of requirement reduce to sums of gaps with prescribed totals, independently of $n$. The range search branches over one such requirement at a time and maintains the allowed interval for the sum of all gaps. At a complete assignment it verifies the actual graph at its determined order. Each valid pancyclic graph within the interval satisfies every branch requirement, so a witness would survive. The search found none.
+
+This excludes five chords above order $40$. The five-chord witness at order $40$ is in the working report and is rechecked by the verifier. The six-chord constructions give equality at each of the next $22$ orders.
+
+Compile the standard C++17 verifier from the repository root. The quick check recomputes the diagram count and audits the explicit witnesses. The full searches print the outcome for each tested diagram and end by reporting no witness. Each takes several minutes. The optional pair of diagram indices gives a half-open range of the order used by the verifier. The range search was run in the two blocks shown below.
 
 ~~~sh
 g++ -O3 -std=c++17 erdos-1016-pancyclic/verify_five_chords.cpp -o verify_five_chords
 ./verify_five_chords --check
 for n in 41 42 43 44 45 46; do ./verify_five_chords "$n"; done
+./verify_five_chords --range 47 58 0 69
+./verify_five_chords --range 47 58 69 79
 ~~~
 
 This calculation and proof note were developed with OpenAI Codex.
