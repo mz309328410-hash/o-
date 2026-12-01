@@ -2,6 +2,8 @@
 
 For every fixed radius $r\ge2$, the probability of a stable matching on the one-dimensional ring is $\Theta(q^n)$ for a single $q\in(0,1)$, including both parities of $n$. In dimension $d\ge2$, the same argument gives $\log P_L=L^d\log q+O(L^{d-1})$ for the torus of side length $L$.
 
+For the radius-two ring, a separate computation gives an algebraic equation and a certified interval for $q$. [The radius-two constant](range-two-constant.md)
+
 Mertens asks for $\Theta(q^n)$ in Conjecture 3, where $n$ is the number of vertices. GitHub issue #7849 isolates the case $d=1,r=2$, which already has a Lean proof using padded concatenation and cyclic closure. The slab construction below works for arbitrary radii and dimensions, and gives the constant-factor result in dimension one. The higher-dimensional estimate has a surface-order error in the logarithm. [Mertens, §3.2, Conjecture 3](https://arxiv.org/pdf/cond-mat/0509221v2#page=7) · [GitHub issue #7849](https://github.com/google-deepmind/formal-conjectures/issues/7849) · [Existing Lean proof for $d=1,r=2$](https://github.com/the-omega-institute/trureturing/pull/29747)
 
 ## Statement
