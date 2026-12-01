@@ -9,3 +9,9 @@
 第一轮研究报告用于记录和复查四项等差数列子问题的探索过程，为后续研究提供参考。
 
 [阅读第一轮研究报告（PDF）](erdos-142-four-term-round-1-report.pdf)
+
+## 埃尔德什第 242 题（Erdős–Straus 猜想）
+
+对素数平方的加法偏移子问题，证明了 $A=27$ 无解、$A=35$ 不可能最小，并给出最小偏移恰好为 $47$ 的素数实例。
+
+[阅读证明和复核方法](erdos-straus-prime-square-shifts/README.md)
