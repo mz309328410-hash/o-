@@ -1,6 +1,6 @@
 # Minimum pancyclic graphs with six chords
 
-A pancyclic graph on $n$ vertices has a simple cycle of each length from $3$ to $n$. Write $n+h(n)$ for its minimum edge count. This note establishes $h(n)=6$ for $n\in\{41,42,59,60,61,62\}$ by explicit constructions and an exhaustive computation on five-chord Hamiltonian graphs. For $n=41,42$ the minimum edge counts are $47,48$, respectively. Griffin's table extends through $n=37$. A subsequent working report obtains $h(n)=5$ through $n=40$ from its five-chord family and leaves $5\le h(41)\le6$. The finite question is part of the study of Erdős problem 1016. [Erdős problem 1016](https://www.erdosproblems.com/1016) · [Griffin, *Minimal Pancyclicity*](https://arxiv.org/abs/1312.0274) · [Working report through order 40](https://erdosproblemaday.com/report/1016)
+A pancyclic graph on $n$ vertices has a simple cycle of each length from $3$ to $n$. Write $n+h(n)$ for its minimum edge count. This note establishes $h(n)=6$ for $41\le n\le46$ and $59\le n\le62$, by explicit constructions and exhaustive computation on five-chord Hamiltonian graphs. The constructions also give $h(n)\le6$ throughout $41\le n\le62$. Griffin's table extends through $n=37$. A subsequent working report obtains $h(n)=5$ through $n=40$ from its five-chord family and leaves $5\le h(41)\le6$. The finite question is part of the study of Erdős problem 1016. [Erdős problem 1016](https://www.erdosproblems.com/1016) · [Griffin, *Minimal Pancyclicity*](https://arxiv.org/abs/1312.0274) · [Working report through order 40](https://erdosproblemaday.com/report/1016)
 
 ## Upper bound
 
@@ -13,9 +13,13 @@ $$
 
 Add the sixth chord from the table. The verifier builds each graph and uses depth-first search to check that each length from $3$ to $n$ occurs.
 
-| Order $n$ | $41$ | $42$ | $59$ | $60$ | $61$ | $62$ |
-| --- | --- | --- | --- | --- | --- | --- |
-| Sixth chord | $0,2$ | $0,3$ | $1,35$ | $1,36$ | $29,53$ | $29,54$ |
+| Order $n$ | Sixth chord |
+| --- | --- |
+| $41\le n\le44$ | $\{0,n-39\}$ |
+| $45\le n\le46$ | $\{0,n-29\}$ |
+| $47\le n\le58$ | $\{0,\lfloor(n-11)/2\rfloor\}$ |
+| $59\le n\le60$ | $\{1,n-24\}$ |
+| $61\le n\le62$ | $\{29,n-8\}$ |
 
 ## Exhaustive lower bound
 
@@ -31,15 +35,14 @@ Keep the connected nonempty edge sets that are 2-regular. A retained cycle gives
 
 The search visits partial assignments of the ten gaps. Each length formula has a known contribution, and its unassigned contribution is a sum of a subset of the remaining gaps. A candidate assignment can continue only if each required length is attainable by some formula. For a required length that is still unaccounted for, the program can branch over all formulas that realize the length and distribute the required sum among the gaps of that formula. Using the complementary gaps with the complementary sum is equivalent because the total outstanding sum is known. The implementation chooses a length with a smaller such branch count when available, and otherwise enumerates all compositions of the remaining sum. Equivalent partial assignments are visited once. These rules only discard subtrees in which some required length cannot occur, or enumerate equivalent descriptions of every continuation.
 
-At both orders $41$ and $42$, none of the $79$ diagrams admits a five-chord witness. A diagram with fewer than $n-2$ distinct length formulas can be skipped immediately. Among the $79$ diagrams the largest number of distinct length formulas is $56$. This also shows that a pancyclic graph with five chords has at most $58$ vertices, so the six chords are minimal for orders $59$ through $62$.
+At each order from $41$ to $46$, none of the $79$ diagrams admits a five-chord witness. A diagram with fewer than $n-2$ distinct length formulas can be skipped immediately. Among the $79$ diagrams the largest number of distinct length formulas is $56$. This also shows that a pancyclic graph with five chords has at most $58$ vertices, so the six chords are minimal for orders $59$ through $62$.
 
 Compile the standard C++17 verifier from the repository root. The quick check recomputes the diagram count and audits the explicit witnesses. The full search prints the outcome for each tested diagram and ends by reporting that the diagram range 0 through 78 has no witness. It took several minutes on the Cloud machine used for this run. The optional pair of diagram indices gives a half-open range of the order used by the verifier.
 
 ~~~sh
 g++ -O3 -std=c++17 erdos-1016-pancyclic/verify_five_chords.cpp -o verify_five_chords
 ./verify_five_chords --check
-./verify_five_chords 41
-./verify_five_chords 42
+for n in 41 42 43 44 45 46; do ./verify_five_chords "$n"; done
 ~~~
 
 This calculation and proof note were developed with OpenAI Codex.

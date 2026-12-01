@@ -255,17 +255,19 @@ int main(int argc, char** argv) {
         const Diagram five = {{{1, 10}, {6, 31}, {7, 9}, {8, 14}, {9, 12}}};
         if (!covers_all(five, 40)) return 1;
         std::cout << "40 vertices: known five-chord witness checked.\n";
-        const std::array<std::pair<int, Chord>, 6> extra = {{
-            {41, {0, 2}}, {42, {0, 3}}, {59, {1, 35}},
-            {60, {1, 36}}, {61, {29, 53}}, {62, {29, 54}}
+        const std::array<Chord, 22> extra = {{
+            {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 16}, {0, 17},
+            {0, 18}, {0, 18}, {0, 19}, {0, 19}, {0, 20}, {0, 20},
+            {0, 21}, {0, 21}, {0, 22}, {0, 22}, {0, 23}, {0, 23},
+            {1, 35}, {1, 36}, {29, 53}, {29, 54}
         }};
-        for (auto [n, sixth] : extra) {
+        for (int n = 41; n <= 62; ++n) {
             const std::array<Chord, 6> six = {{
-                {1, 10}, {6, n-9}, {7, 9}, {8, 14}, {9, 12}, sixth
+                {1, 10}, {6, n-9}, {7, 9}, {8, 14}, {9, 12}, extra[n-41]
             }};
             if (!covers_all(six, n)) return 1;
-            std::cout << n << " vertices: six-chord witness checked.\n";
         }
+        std::cout << "41 through 62 vertices: all 22 six-chord witnesses checked.\n";
         return 0;
     }
 
