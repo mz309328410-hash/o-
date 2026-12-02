@@ -1,5 +1,7 @@
 # Eventual unimodality for delayed star plucking
 
+The follow-up gives a sharp asymptotic smoothing width for the $q$-factorial and allows the maximum delay to grow on the order of the square root of the number of leaves. [Growing delays](growing-delays.md)
+
 For each fixed maximum delay $D$, every plane rooted star with sufficiently many leaves and initial delays in $\{1,\ldots,D\}$ has a unimodal plucking polynomial. The size threshold depends only on $D$. In particular, for the question about delays $1,2,3$ in the source paper, any counterexample must lie below a finite size threshold. The paper's Theorem 2.3 treats anti-unimodal delays on stars, and a separate proof described in GitHub issue #7309 treats all stars with delays $1,2$, at every size. [Ibarra, Landry, Montoya-Vega and Przytycki, §4](https://arxiv.org/pdf/2311.18059v1#page=12) · [GitHub issue #7309](https://github.com/google-deepmind/formal-conjectures/issues/7309)
 
 The main ingredient is a coefficient result for products with a $q$-factorial. All coefficient sequences below are extended by zero, and the zero polynomial is counted as unimodal.
