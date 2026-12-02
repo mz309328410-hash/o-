@@ -1,5 +1,7 @@
 # The maximum order with five chords
 
+The six-chord follow-up extends the exact interval through order $64$. [Six chords at orders 63 and 64](six-chords.md)
+
 A pancyclic graph on $n$ vertices has a simple cycle of each length from $3$ to $n$. Write $n+h(n)$ for its minimum edge count. The largest order of a pancyclic graph with five chords relative to a Hamiltonian cycle is $40$. In addition, $h(n)=6$ throughout $41\le n\le62$. These finite results use explicit constructions and an exhaustive computation. Griffin's table extends through $n=37$. A subsequent working report obtains $h(n)=5$ through $n=40$ from its five-chord family and leaves $5\le h(41)\le6$. The finite question is part of the study of Erdős problem 1016. [Erdős problem 1016](https://www.erdosproblems.com/1016) · [Griffin, *Minimal Pancyclicity*](https://arxiv.org/abs/1312.0274) · [Working report through order 40](https://erdosproblemaday.com/report/1016)
 
 ## Upper bound
