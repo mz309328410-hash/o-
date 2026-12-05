@@ -70,4 +70,6 @@
 
 算出三名申请人面对任意数量公司时，延迟接受算法的提案次数分布相对统一排名的精确差值。又用符号枚举证明，只要各公司一致同意申请人各组的先后顺序、每组至多四人，任意规模的平衡市场都满足 Knuth 的猜想，并可判定何时取等号。
 
-[阅读三人公式（英文）](knuth-minimum-proposals/README.md) · [阅读四人证明与复核程序（英文）](knuth-minimum-proposals/four-applicants.md)
+五人组也可纳入，只要每个五人组内部至多出现两种公司排名。
+
+[阅读三人公式（英文）](knuth-minimum-proposals/README.md) · [阅读四人证明（英文）](knuth-minimum-proposals/four-applicants.md) · [阅读两种排名的五人证明（英文）](knuth-minimum-proposals/five-applicants-two-rankings.md)

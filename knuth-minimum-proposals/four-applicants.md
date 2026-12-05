@@ -1,5 +1,7 @@
 # Four applicants and arbitrarily many firms
 
+The same representation also handles five applicants when their firms use at most two rankings. [Five applicants with two rankings](five-applicants-two-rankings.md)
+
 For four applicants facing $M\ge4$ firms, applicant-proposing deferred acceptance has at least as many proposals in expectation as it does when all firms share a ranking. Equality holds exactly when no ordered pair of firms and no three-element subset of the applicants have the following property. On that subset, the second firm ranks the first firm's last applicant above its first applicant. Consequently, Knuth's lower bound holds in balanced markets where firms share the order of applicant blocks of size at most four. [Knuth, §6](https://arxiv.org/pdf/math/9503235#page=8) · [GitHub issue #7834](https://github.com/google-deepmind/formal-conjectures/issues/7834) · [Three-applicant formula and block reduction](README.md)
 
 Knuth reports exhaustive verification for the balanced market through size four. Here a finite symbolic calculation establishes the four-applicant comparison for all $M$, including rectangular markets.
