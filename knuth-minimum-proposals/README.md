@@ -1,5 +1,7 @@
 # Knuth's minimum-proposal conjecture for blocks of size at most three
 
+The four-applicant follow-up extends the block-size bound to four by checking polynomials that apply to every number of firms. [Four applicants](four-applicants.md)
+
 Suppose $n$ applicants rank $n$ firms independently and uniformly, and the firms have arbitrary fixed strict rankings of the applicants. Knuth asked whether applicant-proposing deferred acceptance always takes at least $(n+1)H_n-n$ proposals in expectation. We prove the bound when all firms agree on the order of a partition of the applicants into blocks of size at most three. The rankings within a block may differ across firms. The proof gives an equality criterion and an exact distribution comparison for three applicants facing any number of firms. Knuth reported exhaustive verification of the balanced problem through $n=4$. Knoblauch proved the common leading asymptotic $n\log n$ for arbitrary firm profiles. [Knuth, §6](https://arxiv.org/pdf/math/9503235#page=8) · [Knoblauch, Proposition 3](https://media.economics.uconn.edu/working/2007-15.pdf#page=5) · [GitHub issue #7834](https://github.com/google-deepmind/formal-conjectures/issues/7834)
 
 ## Three applicants and $M$ firms
