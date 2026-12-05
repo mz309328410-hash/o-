@@ -1,6 +1,6 @@
 # Six chords at orders 63 and 64
 
-The companion computation bounds the order of every six-chord pancyclic graph. [Six-chord upper bound](six-chord-upper-bound.md)
+The follow-up finds the exact maximum and extends the exact interval through order $67$. [Six-chord maximum](six-chord-maximum.md)
 
 For each $36\le n\le64$, take the Hamiltonian cycle $0,1,\ldots,n-1,0$ and add the six chords
 

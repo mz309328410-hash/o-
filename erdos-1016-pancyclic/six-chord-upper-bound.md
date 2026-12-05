@@ -1,5 +1,7 @@
 # An upper bound on the order with six chords
 
+The full fixed-order search lowers this upper bound to $67$ and finds a matching construction. [Six-chord maximum](six-chord-maximum.md)
+
 A pancyclic graph with six chords relative to a Hamiltonian cycle has at most $74$ vertices. The proof enumerates chord endpoint orders and uses necessary constraints on the lengths of the cycles. Rautenbach and Stella found that a Hamiltonian graph with six chords can have at most $109$ simple cycles, which gives the starting upper bound of $111$ vertices for a pancyclic graph. [Erdős problem 1016](https://www.erdosproblems.com/1016) · [Rautenbach and Stella, *On the maximum number of cycles in a Hamiltonian graph*](https://doi.org/10.1016/j.disc.2005.09.007) · [Six-chord construction at order 64](six-chords.md)
 
 ## Cycles in the endpoint order
