@@ -70,6 +70,11 @@
 
 算出三名申请人面对任意数量公司时，延迟接受算法的提案次数分布相对统一排名的精确差值。又用符号枚举证明，只要各公司一致同意申请人各组的先后顺序、每组至多四人，任意规模的平衡市场都满足 Knuth 的猜想，并可判定何时取等号。
 
-五人组也可纳入，只要每个五人组内部至多出现两种公司排名。
+原有计算将五人组纳入至多两种公司排名的情形。2026 年 12 月 28 日，进一步以 C++ 精确整数多项式枚举核验至多三种排名的情形：42,126 组规范化配置中 54 组取等，其余严格大于基线；56 个前缀与此前 Python 实现逐系数一致。
+
+**文献状态更新：** [Han Wu（2026年12月）已公开平衡市场猜想的证明及 Lean 代码](https://github.com/mimaowang/knuth-minimum-proposals)。这里进一步给出一个补充虚拟申请人的简短推论，得到任意申请人数不超过公司数的矩形市场的最小期望及等号条件。此前的有限枚举是独立复核，不应被视为首次解决一般猜想。
 
 [阅读三人公式（英文）](knuth-minimum-proposals/README.md) · [阅读四人证明（英文）](knuth-minimum-proposals/four-applicants.md) · [阅读两种排名的五人证明（英文）](knuth-minimum-proposals/five-applicants-two-rankings.md)
+
+
+[阅读三种排名的五人精确计算](knuth-minimum-proposals/five-applicants-three-rankings.md) · [阅读一般矩形市场推论](knuth-minimum-proposals/rectangular-markets.md)
