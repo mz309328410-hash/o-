@@ -66,9 +66,9 @@
 
 [阅读增长延迟与尖锐平滑界的证明（英文）](bounded-delay-plucking/growing-delays.md)
 
-进一步给出延迟取 1、2、3 时的有效界：解析估计与整数精确验证结合，证明叶子数至少 37 时必为单峰；剩余小规模情形未解决。
+进一步给出延迟取 1、2、3 时的有效界：解析估计与整数精确验证先证明叶子数至少 37 时必为单峰，随后利用合法摘叶前缀将下界推进至 35；剩余小规模情形未解决。
 
-[阅读有效界及验证程序（英文）](bounded-delay-plucking/effective-cutoff-three-delays.md)
+[阅读有效界及验证程序（英文）](bounded-delay-plucking/effective-cutoff-three-delays.md) · [阅读 35、36 叶的精确证书（英文）](bounded-delay-plucking/legal-prefix-boundary.md)
 
 ## Knuth 的最少提案猜想
 

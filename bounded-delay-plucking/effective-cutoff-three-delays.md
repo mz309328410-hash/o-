@@ -3,7 +3,9 @@
 **Result (proof plus exact finite verification).** Every plane rooted star with
 at least 37 leaves and initial delays in {1, 2, 3} has a unimodal plucking
 polynomial (including zero under the convention of the earlier note).
-This does not settle the remaining smaller stars. In fact, we establish a
+The [subsequent legal-prefix certificate](legal-prefix-boundary.md) covers
+35 and 36 leaves as well, without changing the sharp universal cutoff here.
+In fact, we establish a
 sharp cutoff for an auxiliary universal smoothing question: for every integer
 m >= 35, multiplication by the q-factorial [m]_q! makes every nonnegative
 polynomial of support width at most 2m+1 unimodal. At m=34 this auxiliary
@@ -219,9 +221,10 @@ degree between 0 and (n-1)+(n-2)=2n-3. Therefore
     Q(q) = H(q) [n-2]_q!,     width(H) <= 2n-3 = 2(n-2)+1,
 
 and H has nonnegative coefficients. Set m=n-2. Sections 1–4 prove
-unimodality whenever n>=37. The remaining cases n<=36 require a
-different argument or further exact verification, since the auxiliary
-counterexample at m=34 does not establish a star counterexample.
+unimodality whenever n>=37. The cases n<=36 require a different argument or further exact
+verification, since the auxiliary counterexample at m=34 does not
+establish a star counterexample. The subsequent legal-prefix certificate
+covers n=35 and n=36; it does not settle n<=34.
 
 Developed with OpenAI Codex/ChatGPT. Results, algorithms and limitations
 are recorded to support independent reproduction.
