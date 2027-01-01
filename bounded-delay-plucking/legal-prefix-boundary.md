@@ -5,7 +5,8 @@ in {1,2,3} and at least **35** leaves has a unimodal plucking polynomial,
 counting zero as unimodal. This extends the [earlier cutoff of 37
 leaves](effective-cutoff-three-delays.md) by using the structure of legal
 prefixes rather than a universal smoothing inequality. The cases of at
-most 34 leaves are not settled by this certificate.
+most 34 leaves are not settled by this certificate; they are covered in
+the [later all-sizes theorem](three-delay-theorem.md).
 
 The original question appears in §4 of
 [Ibarra–Landry–Montoya-Vega–Przytycki,

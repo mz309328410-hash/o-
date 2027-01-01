@@ -5,7 +5,8 @@ at least 37 leaves and initial delays in {1, 2, 3} has a unimodal plucking
 polynomial (including zero under the convention of the earlier note).
 The [subsequent legal-prefix certificate](legal-prefix-boundary.md) covers
 35 and 36 leaves as well, without changing the sharp universal cutoff here.
-In fact, we establish a
+The [later all-sizes theorem](three-delay-theorem.md) completes the remaining
+star cases. In fact, we establish a
 sharp cutoff for an auxiliary universal smoothing question: for every integer
 m >= 35, multiplication by the q-factorial [m]_q! makes every nonnegative
 polynomial of support width at most 2m+1 unimodal. At m=34 this auxiliary
@@ -224,7 +225,8 @@ and H has nonnegative coefficients. Set m=n-2. Sections 1–4 prove
 unimodality whenever n>=37. The cases n<=36 require a different argument or further exact
 verification, since the auxiliary counterexample at m=34 does not
 establish a star counterexample. The subsequent legal-prefix certificate
-covers n=35 and n=36; it does not settle n<=34.
+covers n=35 and n=36; the [later all-sizes theorem](three-delay-theorem.md)
+settles n<=34 without lowering the universal smoothing cutoff.
 
 Developed with OpenAI Codex/ChatGPT. Results, algorithms and limitations
 are recorded to support independent reproduction.

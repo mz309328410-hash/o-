@@ -66,9 +66,9 @@
 
 [阅读增长延迟与尖锐平滑界的证明（英文）](bounded-delay-plucking/growing-delays.md)
 
-进一步给出延迟取 1、2、3 时的有效界：解析估计与整数精确验证先证明叶子数至少 37 时必为单峰，随后利用合法摘叶前缀将下界推进至 35；剩余小规模情形未解决。
+对于原论文提出的三延迟星形树问题，解析估计与精确有限验证结合，现给出**全部叶子数、任意初始延迟取 1、2、3 的星形树摘叶多项式必为单峰**的计算机辅助证明。大规模由解析及有效平滑界覆盖，13–34 叶利用合法前缀的行列耦合下界与分支证书，0–12 叶穷举验证。此结论不外推至一般树或四种延迟，尚未进行 Lean 形式化或独立同行评审。
 
-[阅读有效界及验证程序（英文）](bounded-delay-plucking/effective-cutoff-three-delays.md) · [阅读 35、36 叶的精确证书（英文）](bounded-delay-plucking/legal-prefix-boundary.md)
+[阅读完整三延迟证明及复现方法（英文）](bounded-delay-plucking/three-delay-theorem.md) · [有效平滑界](bounded-delay-plucking/effective-cutoff-three-delays.md) · [35、36 叶证书](bounded-delay-plucking/legal-prefix-boundary.md)
 
 ## Knuth 的最少提案猜想
 

@@ -1,6 +1,6 @@
 # Eventual unimodality for delayed star plucking
 
-**Effective cutoff for three delays:** a proof with exact finite verification establishes unimodality for every star with delays in {1, 2, 3} and at least 35 leaves. [Universal smoothing cutoff (37 leaves)](effective-cutoff-three-delays.md) · [Legal-prefix certificates for 35 and 36 leaves](legal-prefix-boundary.md). This is not a solution of the remaining smaller cases.
+**Three-delay theorem (all sizes):** a computer-assisted proof establishes unimodality for every finite plane rooted star with delays in {1, 2, 3}, counting zero as unimodal. [Full theorem and exact certificates](three-delay-theorem.md) · [Universal smoothing cutoff (37 leaves)](effective-cutoff-three-delays.md) · [Legal-prefix certificates for 35 and 36 leaves](legal-prefix-boundary.md). No claim for general trees or higher delays, formalization in Lean, or independent peer review.
 
 The follow-up gives a sharp asymptotic smoothing width for the $q$-factorial and allows the maximum delay to grow on the order of the square root of the number of leaves. [Growing delays](growing-delays.md)
 
